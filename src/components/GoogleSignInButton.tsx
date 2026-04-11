@@ -4,7 +4,7 @@ import { useSSO } from "@clerk/clerk-expo";
 import * as WebBrowser from "expo-web-browser";
 import * as Linking from "expo-linking";
 import { colors, typography, spacing, radius } from "@/src/theme";
-
+import * as Sentry from "@sentry/react-native";
 WebBrowser.maybeCompleteAuthSession();
 
 type Props = {
@@ -20,7 +20,7 @@ export function GoogleSignInButton({ label = "Continue with Google" }: Props) {
     try {
       const { createdSessionId, setActive } = await startSSOFlow({
         strategy: "oauth_google",
-        redirectUrl: Linking.createURL("/oauth-callback"),
+        redirectUrl: Linking.createURL("oauth_callback"),
       });
 
       if (createdSessionId && setActive) {
@@ -65,11 +65,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     backgroundColor: colors.surfaceContainerLowest,
     borderRadius: radius.lg,
-    paddingVertical: spacing.md,
+    paddingVertical: spacing.md + 2,
     paddingHorizontal: spacing["2xl"],
     borderWidth: 1,
-    borderColor: colors.surfaceContainerHigh,
+    borderColor: colors.outlineVariant,
     gap: spacing.md,
+    minHeight: 52,
   },
   disabled: {
     opacity: 0.5,
@@ -84,7 +85,7 @@ const styles = StyleSheet.create({
   },
   googleG: {
     fontSize: 16,
-    fontFamily: "Inter_700Bold",
+    fontFamily: "Figtree_700Bold",
     color: "#4285F4",
   },
   label: {
