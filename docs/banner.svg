@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" width="560" height="120" role="img" aria-label="parkDaddy">
+  <!-- The colours are from src/theme/colors.ts: primary, primaryContainer, onPrimary and tertiary. -->
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="75%">
+      <stop offset="0" stop-color="#1a237e"/>
+      <stop offset="1" stop-color="#000666"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="558" height="118" rx="12" fill="url(#glow)" stroke="#8df5e4" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="280" y="78" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="800" fill="#ffffff">park<tspan fill="#8df5e4">Daddy</tspan></text>
+</svg>
